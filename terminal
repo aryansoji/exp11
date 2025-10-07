@@ -1,0 +1,15 @@
+# (Follow the same Arduino IDE setup as Experiment 9)
+# Hardware: Connect HC-SR04 VCC->5V, GND->GND, Trig->Pin 9, Echo->Pin 10.
+# 1. Upload the .ino code to your Arduino.
+
+# --- Running the Node ---
+# Open 3 separate terminals.
+
+# Terminal 1: Start ROS Master
+roscore
+
+# Terminal 2: Start the rosserial connection.
+rosrun rosserial_python serial_node.py /dev/ttyACM0
+
+# Terminal 3: Echo the sensor data published by the Arduino.
+rostopic echo /ultrasound_distance
